@@ -160,7 +160,7 @@
 <body>
   <div class="app" id="appRoot">
     <header class="topbar no-print">
-      <div class="brand"><div class="logo" aria-hidden="true">🎓</div><div><h1>درسیا</h1><p>دستیار آموزش و آزمون پایه هشتم</p></div></div>
+      <div class="brand"><div class="logo" aria-hidden="true">🎓</div><div><h1>درسیا</h1><p>دستیار آموزش و آزمون پایه هشتم <span style="opacity:.7;font-size:10px">(نسخه ۳)</span></p></div></div>
       <div class="top-actions">
         <button class="icon-btn" onclick="openSupport()" title="پشتیبانی در ایتا" aria-label="پشتیبانی در ایتا">💬</button>
         <button class="icon-btn" id="btnLow" onclick="toggleLowEffects()" title="حالت سبک" aria-label="حالت سبک">⚡</button>
@@ -572,12 +572,14 @@ function renderSubjectDetail(id){
     return `<div class="item"><div class="right"><div class="num">${i+1}</div><div><b>${esc(name)}</b><span>${esc(s.book)} ${has ? '• یادداشت دارد' : ''}</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ${has?'primary':''}" onclick="openLessonNote('${s.id}',${i})">یادداشت</button></div></div>`;
   }).join('') || '<div class="empty">فهرستی ثبت نشده.</div>';
   const files = s.files||[];
-  $('fileList').innerHTML = files.length ? files.map((f,idx)=>`
+  $('fileList').innerHTML = files.length ? files.map((f,idx)=>{
+    const url = resolveJozveUrl(f.path);
+    return `
     <div class="item"><div class="right"><div class="num" style="background:${s.color}22;color:${s.color}">PDF</div><div><b>${esc(prettyFileName(f))}</b><span>${esc(shortPath(f.path))}</span></div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn primary" onclick="openFile('${s.id}',${idx})">نمایش</button>
-      <button class="btn" onclick="openFileNewTab('${s.id}',${idx})">باز کردن فایل</button>
-    </div></div>`).join('') : '<div class="empty">فایلی برای این درس ثبت نشده.</div>';
+      <a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener" style="text-decoration:none" onclick="trackOpen('${s.id}',${idx});">باز کردن جزوه</a>
+      <button class="btn" onclick="openFile('${s.id}',${idx})">نمایش داخل برنامه</button>
+    </div></div>`;}).join('') : '<div class="empty">فایلی برای این درس ثبت نشده.</div>';
   const hint = $('fileHint');
   hint.style.display='block';
   hint.innerHTML = 'نمایش جزوه فقط در حالت مشاهده است. روی گوشی/سیستمی که فایل PDF کنار برنامه نیست، جزوه بالا نمی‌آید (برای این حالت باید فایل‌ها را هم همراه برنامه قرار بدهی).';
@@ -599,9 +601,17 @@ function shortPath(p){ try{ const parts=p.split(/\\|\//); return parts.slice(-3)
 function resolveJozveUrl(raw){
   const p = (raw||'').trim();
   if(/^https?:\/\//i.test(p)) return p;
-  if(/^[a-zA-Z]:\\/.test(p) || p.startsWith('\\\\')) return 'file:///' + p.replace(/\\/g,'/');
-  const rel = p.replace(/^\.\//,'');
-  try { return new URL(rel, window.location.href).href; } catch(e) { return rel; }
+  if(/^[a-zA-Z]:\\/.test(p) || p.startsWith('\\\\')) {
+    const fileUrl = 'file:///' + p.replace(/\\/g,'/').replace(/^\/+/, '');
+    try { return encodeURI(fileUrl).replace(/#/g,'%23'); } catch(e){ return fileUrl; }
+  }
+  const rel = p.replace(/^\.\/?/, '');
+  try {
+    const u = new URL(rel, window.location.href).href;
+    return encodeURI(u).replace(/%3A/g,':').replace(/%2F/g,'/').replace(/#/g,'%23');
+  } catch(e) {
+    try { return encodeURI(rel).replace(/%2F/g,'/').replace(/#/g,'%23'); } catch(e2){ return rel; }
+  }
 }
 function openCurrentInNewTab(){
   const lf = state.lastFile; if(!lf) return;
@@ -609,12 +619,13 @@ function openCurrentInNewTab(){
 }
 function openFileNewTab(subjectId, index){
   const s=subjectById(subjectId); const f=(s.files||[])[index]; if(!f) return;
-  let url = resolveJozveUrl(f.path);
-  try {
-    if(url.startsWith('file:///')) url = 'file:///' + encodeURI(url.slice(8)).replace(/#/g,'%23');
-    else url = encodeURI(url).replace(/%3A/g,':').replace(/%2F/g,'/').replace(/#/g,'%23');
-  } catch(e) {}
+  const url = resolveJozveUrl(f.path);
   window.open(url, '_blank', 'noopener');
+}
+function trackOpen(subjectId, index){
+  const s=subjectById(subjectId); const f=(s.files||[])[index]; if(!f) return;
+  state.lastSubject=subjectId; state.lastFile={subjectId,index,path:f.path,name:f.name}; saveState();
+  state.stats.opened=(state.stats.opened||0)+1; saveState(); updateStatsUI(); bumpStreak();
 }catch(e){ return p; } }
 function saveNote(){
   const id = state.lastSubject; const idx = state.currentLessonIndex;
@@ -642,28 +653,20 @@ function openFile(subjectId, index){
   if(isHttp){
     candidates.push(raw);
   } else if(isAbsWin){
-    candidates.push('file:///' + raw.replace(/\\/g,'/'));
+    candidates.push(resolveJozveUrl(raw));
   } else {
     const rel = raw.replace(/^\.\/?/, '');
-    // primary: absolute URL based on current page (works on GitHub Pages + local server)
+    const resolved = resolveJozveUrl(rel);
+    candidates.push(resolved);            // best for GitHub Pages / web
+    candidates.push(rel);                 // plain relative
     try { candidates.push(new URL(rel, window.location.href).href); } catch(e){}
-    // secondary: plain relative
-    candidates.push(rel);
-    // local desktop fallback
     const localBase = 'C:/Users/Guess/Desktop/nigga/Dars ha/hashtom/';
     if(rel.toLowerCase().startsWith('jozve/hashtom/')){
       const rest = rel.slice('jozve/hashtom/'.length);
-      candidates.push('file:///' + localBase + rest);
+      candidates.push('file:///' + encodeURI((localBase + rest)).replace(/%3A/g,':').replace(/%2F/g,'/').replace(/#/g,'%23'));
     }
   }
-  // de-dup
-  const uniq = [...new Set(candidates.filter(Boolean))].map(u => {
-    try {
-      if(u.startsWith('file:///')) return 'file:///' + encodeURI(u.slice(8)).replace(/#/g,'%23');
-      if(/^https?:\/\//i.test(u)) return encodeURI(u).replace(/%3A/g,':').replace(/%2F/g,'/').replace(/#/g,'%23');
-      return encodeURI(u).replace(/%2F/g,'/').replace(/#/g,'%23');
-    } catch(e) { return u; }
-  });
+  const uniq = [...new Set(candidates.filter(Boolean))];
   const frame = $('pdfFrame');
   const obj = $('pdfObject');
   frame.removeAttribute('srcdoc');
@@ -672,8 +675,8 @@ function openFile(subjectId, index){
     if(i >= uniq.length){
       if(obj) obj.removeAttribute('data');
       frame.removeAttribute('src');
-      const link = uniq[0] || '#';
-      frame.srcdoc = '<div style="font-family:Tahoma;padding:24px;direction:rtl;line-height:2;color:#333">نمایش داخل این قاب ممکن نیست.<br>از دکمه «باز کردن جزوه» پایین استفاده کن.<br><br><a href="'+link+'" target="_blank" rel="noopener" style="display:inline-block;padding:10px 14px;background:#1b6b5a;color:#fff;border-radius:10px;text-decoration:none">باز کردن جزوه</a></div>';
+      const link = uniq[0] || resolveJozveUrl(raw) || '#';
+      frame.srcdoc = '<div style="font-family:Tahoma;padding:24px;direction:rtl;line-height:2;color:#333">نمایش داخل این قاب ممکن نیست (بعضی مرورگرهای موبایل PDF را داخل قاب نشان نمی‌دهند).<br><br><a href="'+link+'" target="_blank" rel="noopener" style="display:inline-block;padding:12px 16px;background:#1b6b5a;color:#fff;border-radius:10px;text-decoration:none;font-weight:700">باز کردن جزوه</a></div>';
       return;
     }
     const u = uniq[i++];
@@ -688,11 +691,12 @@ function openFile(subjectId, index){
       ? 'در حال نمایش جزوه... اگر داخل قاب باز نشد (مخصوصاً بعضی گوشی‌ها)، روی «باز کردن جزوه» بزن.'
       : 'اگر جزوه بالا نمایش داده نشد، یعنی فایل روی این دستگاه/این مسیر در دسترس نیست.';
   }
+  const direct = resolveJozveUrl(raw);
   const btn = $('viewerOpenTabBtn');
   if(btn){
     btn.style.display='inline-flex';
     btn.textContent='باز کردن جزوه (پیشنهادی برای گوشی)';
-    btn.href = uniq[0] || '#';
+    btn.href = direct || uniq[0] || '#';
   }
   go('viewer');
   tryNext();
