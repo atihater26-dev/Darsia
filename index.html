@@ -129,10 +129,11 @@
     @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
     body.low-effects .orbit, body.low-effects .cube{animation:none !important} body.low-effects .cube{transform:rotateX(-18deg) rotateY(-28deg)} body.low-effects *{transition:none !important}
     /* click/interaction animations */
-    .btn,.icon-btn,.quick,.subject,.quiz-card,.nav button,.opt{position:relative;overflow:hidden;transform:translateZ(0)}
-    .btn:active,.icon-btn:active,.quick:active,.subject:active,.quiz-card:active,.nav button:active{transform:scale(.97)}
-    .ripple{position:absolute;border-radius:50%;background:rgba(126,224,196,.28);transform:scale(0);animation:ripple .55s ease-out;pointer-events:none}
-    @keyframes ripple{to{transform:scale(3.2);opacity:0}}
+    .btn,.icon-btn,.quick,.subject,.quiz-card,.nav button,.opt,.item{position:relative;overflow:hidden;transform:translateZ(0);-webkit-tap-highlight-color:transparent}
+    .btn:active,.icon-btn:active,.quick:active,.subject:active,.quiz-card:active,.nav button:active,.opt:active{transform:scale(.96) !important;filter:brightness(1.06)}
+    .btn:active,.icon-btn:active{box-shadow:0 0 0 3px rgba(126,224,196,.12)}
+    .ripple{position:absolute;border-radius:50%;background:rgba(126,224,196,.35);transform:scale(0);animation:ripple .55s ease-out;pointer-events:none}
+    @keyframes ripple{to{transform:scale(3.6);opacity:0}}
     .pop-in{animation:popIn .22s ease}
     @keyframes popIn{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
     .page.active .card{animation:cardIn .28s ease both}
@@ -140,6 +141,8 @@
     .page.active .card:nth-child(3){animation-delay:.08s}
     @keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
     .press-glow:focus-visible{outline:2px solid rgba(126,224,196,.45);outline-offset:2px}
+    .clicked-pulse{animation:clickedPulse .35s ease}
+    @keyframes clickedPulse{0%{box-shadow:0 0 0 0 rgba(126,224,196,.0)}40%{box-shadow:0 0 0 6px rgba(126,224,196,.18)}100%{box-shadow:0 0 0 0 rgba(126,224,196,.0)}}
 
     @media print{
       body{background:#fff !important}
@@ -160,7 +163,7 @@
 <body>
   <div class="app" id="appRoot">
     <header class="topbar no-print">
-      <div class="brand"><div class="logo" aria-hidden="true">🎓</div><div><h1>درسیا</h1><p>دستیار آموزش و آزمون پایه هشتم <span style="opacity:.7;font-size:10px">(نسخه ۳)</span></p></div></div>
+      <div class="brand"><div class="logo" aria-hidden="true">🎓</div><div><h1>درسیا</h1><p>دستیار آموزش و آزمون پایه هشتم <span style="opacity:.7;font-size:10px">(نسخه ۴)</span></p></div></div>
       <div class="top-actions">
         <button class="icon-btn" onclick="openSupport()" title="پشتیبانی در ایتا" aria-label="پشتیبانی در ایتا">💬</button>
         <button class="icon-btn" id="btnLow" onclick="toggleLowEffects()" title="حالت سبک" aria-label="حالت سبک">⚡</button>
@@ -409,7 +412,7 @@
                 <span class="pill">فقط مشاهده</span>
               </div>
             </div>
-            <div class="notice" style="margin-bottom:12px">نمایش PDF فقط حالت «مشاهده» است و دکمه دانلود/بازکردن خارجی غیرفعال شده. اگر فایل روی همین سیستم موجود نباشد، نمایش داده نمی‌شود.</div>
+            <div class="notice" style="margin-bottom:12px">روی گوشی بعضی مرورگرها PDF را داخل قاب نشان نمی‌دهند. اگر صفحه خالی بود، روی دکمه <b>«باز کردن جزوه»</b> بزن تا جزوه باز شود. (بدون دکمه دانلود اضافه)</div>
             <div id="pdfWrap" style="width:100%">
               <object id="pdfObject" class="viewer" data="" type="application/pdf" aria-label="نمایش جزوه">
                 <iframe id="pdfFrame" class="viewer" title="نمایش جزوه" style="height:100%;min-height:inherit"></iframe>
@@ -701,6 +704,21 @@ function openFile(subjectId, index){
   go('viewer');
   tryNext();
   toast('در حال باز کردن جزوه...');
+  // Mobile browsers often cannot render PDF inside iframe/object. Open directly for reliability.
+  try {
+    const isMobile = window.matchMedia('(max-width: 860px)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if(isMobile){
+      const direct = resolveJozveUrl(raw);
+      // open in same tab context via anchor click to avoid popup blockers
+      const a = document.createElement('a');
+      a.href = direct;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+  } catch(e){}
 }
 function openCurrentExternal(){
   toast('دانلود/باز کردن خارجی غیرفعال است. فقط نمایش داخل برنامه مجاز است.');
@@ -970,19 +988,25 @@ function init(){
   go('home');
 }
 function attachRipples(){
-  document.addEventListener('click', function(e){
-    const t = e.target.closest('.btn,.icon-btn,.quick,.subject,.quiz-card,.nav button');
+  const handler = function(e){
+    const t = e.target.closest('.btn,.icon-btn,.quick,.subject,.quiz-card,.nav button,.opt');
     if(!t) return;
+    const rect=t.getBoundingClientRect();
     const r = document.createElement('span');
     r.className='ripple';
-    const rect=t.getBoundingClientRect();
     const size=Math.max(rect.width,rect.height);
     r.style.width=r.style.height=size+'px';
-    r.style.left=(e.clientX-rect.left-size/2)+'px';
-    r.style.top=(e.clientY-rect.top-size/2)+'px';
+    const x = (e.clientX ?? (e.touches && e.touches[0] && e.touches[0].clientX) ?? (rect.left + rect.width/2)) - rect.left - size/2;
+    const y = (e.clientY ?? (e.touches && e.touches[0] && e.touches[0].clientY) ?? (rect.top + rect.height/2)) - rect.top - size/2;
+    r.style.left=x+'px';
+    r.style.top=y+'px';
     t.appendChild(r);
-    setTimeout(()=>r.remove(), 600);
-  }, {passive:true});
+    t.classList.remove('clicked-pulse');
+    void t.offsetWidth;
+    t.classList.add('clicked-pulse');
+    setTimeout(()=>r.remove(), 650);
+  };
+  document.addEventListener('click', handler, {passive:true});
 }
 
 document.addEventListener('DOMContentLoaded', ()=>{ init(); attachRipples(); });
