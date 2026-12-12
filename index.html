@@ -1,7 +1,8 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
   <title>درسیا | دستیار آموزش پایه هشتم</title>
@@ -409,8 +410,16 @@
               </div>
             </div>
             <div class="notice" style="margin-bottom:12px">نمایش PDF فقط حالت «مشاهده» است و دکمه دانلود/بازکردن خارجی غیرفعال شده. اگر فایل روی همین سیستم موجود نباشد، نمایش داده نمی‌شود.</div>
-            <iframe id="pdfFrame" class="viewer" title="نمایش جزوه"></iframe>
-            <div id="viewerNotice" class="muted" style="margin-top:8px;font-size:12px">حالت نمایش فعال است. دکمه دانلود/بازکردن خارجی داخل برنامه قرار داده نشده.</div>
+            <div id="pdfWrap" style="width:100%">
+              <object id="pdfObject" class="viewer" data="" type="application/pdf" aria-label="نمایش جزوه">
+                <iframe id="pdfFrame" class="viewer" title="نمایش جزوه" style="height:100%;min-height:inherit"></iframe>
+              </object>
+            </div>
+            <div id="viewerNotice" class="muted" style="margin-top:8px;font-size:12px">حالت نمایش فعال است. اگر روی گوشی داخل قاب باز نشد، از دکمه زیر استفاده کن.</div>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <a class="btn primary" id="viewerOpenTabBtn" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none">باز کردن جزوه (پیشنهادی برای گوشی)</a>
+              <span class="muted" style="font-size:12px">اگر داخل قاب نمایش داده نشد، از این دکمه استفاده کن.</span>
+            </div>
           </div>
         </section>
 
@@ -439,7 +448,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
 
-const SUBJECTS = [{"id":"riyazi","name":"ریاضی","icon":"📐","color":"#4f8cff","book":"ریاضی هشتم","lessons":["عددهای صحیح و گویا","عددهای اول","چندضلعی‌ها","جبر و معادله","بردار و مختصات","مثلث","توان و جذر","آمار و احتمال","دایره"],"files":[{"name":"جزوه ریاضی هشتم (نمره برتر)","path":"jozve/hashtom//riyazi//Jozve_8_Riazi(nomrebartar).pdf"},{"name":"جزوه ریاضی هشتم - جدید (نمره برتر)","path":"jozve/hashtom//riyazi//jozve_8_Riazi_new(nomrebartar).pdf"}]},{"id":"olom","name":"علوم تجربی","icon":"🔬","color":"#34c98a","book":"علوم تجربی هشتم","lessons":["مخلوط و جداسازی مواد","تغییرهای شیمیایی در خدمت زندگی","از درون اتم چه خبر","تنظیم عصبی","حس و حرکت","تنظیم هورمونی","الفبای زیست‌فناوری","تولید مثل در جانداران","الکتریسیته","مغناطیس","کانی‌ها","سنگ‌ها","هوازدگی","نور و ویژگی‌های آن","شکست نور","بازتاب نور"],"files":[{"name":"جزوه علوم هشتم (نمره برتر)","path":"jozve/hashtom//olom//Jozve_8_olum(nomrebartar).pdf"},{"name":"جزوه علوم هشتم - کامل (نمره برتر)","path":"jozve/hashtom//olom//jozve_8_olum_(nomrebartar.com)3.pdf"}]},{"id":"farsi","name":"فارسی","icon":"📚","color":"#f2a93b","book":"فارسی هشتم","lessons":["پیش از این‌ها","شعر صورتگر ماهر","ارایه‌های ادبی","سفر شکفتن","روان خوانی و حکایت","داستان و پیام","مهارت‌های نوشتاری","املاء و واژه"],"files":[{"name":"جزوه فارسی هشتم - آرایه‌ها (نمره برتر)","path":"jozve/hashtom//farsi//jozve_8_Farsi_Araye(nomrebartar).pdf"},{"name":"جزوه فارسی هشتم - کل کتاب (جزوه فا)","path":"jozve/hashtom//farsi//jozve_8_farsi_koll_ketab(nomrebartar).pdf"},{"name":"جزوه فارسی هشتم - نیمه اول (نمره یار)","path":"jozve/hashtom//farsi//Jozve-Farsi8-NimeAval-Nomreyar.pdf"},{"name":"جزوه فارسی هشتم - نیمه دوم (نمره یار)","path":"jozve/hashtom//farsi//Jozve-Farsi8-NimeDovom-Nomreyar.pdf"}]},{"id":"arabi","name":"عربی","icon":"🕌","color":"#c084fc","book":"عربی هشتم","lessons":["مراجعه قواعد دوره اول","اهمیت لغت عربی","مهارت ترجمه","فعل ماضی","فعل مضارع","فعل امر و نهی","ضمیرها","اعداد و ساعت"],"files":[{"name":"جزوه عربی هشتم (نمره برتر)","path":"jozve/hashtom//arabi//jozve_arabi_8(nomrebartar).pdf"},{"name":"جزوه عربی هشتم - نیمه اول (همگام درس)","path":"jozve/hashtom//arabi//arabi8-n1-hamgamdars.pdf"},{"name":"جزوه عربی هشتم - نیمه دوم (همگام درس)","path":"jozve/hashtom//arabi//arabi8-n2-hamgamdars.pdf"}]},{"id":"dini","name":"پیام‌های آسمان","icon":"🤲","color":"#22c3a6","book":"پیام‌های آسمان هشتم","lessons":["آفرینش شگفت‌انگیز","پیامبران خدا","شهود","پیامبر رحمت","روزی که فرا می‌رسد","نظم و عدالت","مهربانی از خداست","احکام و عبادت"],"files":[{"name":"جزوه پیام‌های آسمان هشتم (نمره برتر)","path":"jozve/hashtom//dini//jozve_8_dini(nomrebartar).pdf"}]},{"id":"ejtemaei","name":"مطالعات اجتماعی","icon":"🌍","color":"#f9737b","book":"مطالعات اجتماعی هشتم","lessons":["تعاون","حقوق و مسئولیت‌های ما","دولت و مردم","جغرافیا و نقشه","محیط زیست","تاریخ و فرهنگ ایران","تمدن اسلامی","اقتصاد و زندگی"],"files":[{"name":"جزوه مطالعات اجتماعی هشتم (نمره برتر)","path":"jozve/hashtom//ejtemaee//jozve_8_ejtemaei(nomrebartar).pdf"},{"name":"سوالات مطالعات هشتم (لینوم)","path":"jozve/hashtom//ejtemaee//soalat-motaleat8-linoom.zip"}]},{"id":"zaban","name":"زبان انگلیسی","icon":"🔤","color":"#60a5fa","book":"English 8","lessons":["My Nationality","My Week","My Abilities","My Health","My City","My Village","My Hobbies"],"files":[{"name":"زبان هشتم - درس 1 تا 3","path":"jozve/hashtom//zaban//ENgLish-8-1-2-3_irantooshe.ir_.pdf"},{"name":"زبان هشتم - درس 4 تا 6","path":"jozve/hashtom//zaban//ENgLish-8-4-5-6_irantooshe.ir_.pdf"},{"name":"سوالات درس 3 (لینوم)","path":"jozve/hashtom//zaban//soalat-dars3-8om-linoom.pdf"}]},{"id":"qaran","name":"قرآن","icon":"📖","color":"#a3e635","book":"قرآن هشتم","lessons":["روخوانی و روان‌خوانی","ترجمه آیات","پیام‌های قرآنی","جلسات قرآنی"],"files":[{"name":"پاسخ سوالات قرآن هشتم (نمره یار)","path":"jozve/hashtom//qaran//پاسخ-سوالات-قرآن-هشتمm-نمره-یار.pdf"}]}];
+const SUBJECTS = [{"id": "riyazi", "name": "ریاضی", "icon": "📐", "color": "#4f8cff", "book": "ریاضی هشتم", "lessons": ["عددهای صحیح و گویا", "عددهای اول", "چندضلعی‌ها", "جبر و معادله", "بردار و مختصات", "مثلث", "توان و جذر", "آمار و احتمال", "دایره"], "files": [{"name": "جزوه ریاضی هشتم (نمونه برتر)", "path": "jozve/hashtom/riyazi/Jozve_8_Riazi(nomrebartar).pdf"}, {"name": "جزوه ریاضی هشتم - جدید (نمونه برتر)", "path": "jozve/hashtom/riyazi/jozve_8_Riazi_new(nomrebartar).pdf"}]}, {"id": "olom", "name": "علوم تجربی", "icon": "🔬", "color": "#34c98a", "book": "علوم تجربی هشتم", "lessons": ["مخلوط و جداسازی مواد", "تغییرهای شیمیایی در خدمت زندگی", "از درون اتم چه خبر", "تنظیم عصبی", "حس و حرکت", "تنظیم هورمونی", "الفبای زیست‌فناوری", "تولید مثل در جانداران", "الکتریسیته", "مغناطیس", "کانی‌ها", "سنگ‌ها", "هوازدگی", "نور و ویژگی‌های آن", "شکست نور", "آینه و عدسی"], "files": [{"name": "جزوه علوم هشتم (نمونه برتر)", "path": "jozve/hashtom/olom/Jozve_8_olum(nomrebartar).pdf"}, {"name": "جزوه علوم هشتم - کامل (نمونه برتر)", "path": "jozve/hashtom/olom/jozve_8_olum_(nomrebartar.com)3.pdf"}]}, {"id": "farsi", "name": "فارسی", "icon": "📚", "color": "#f2c46d", "book": "فارسی هشتم", "lessons": ["ستایش / پیش از این‌ها", "نقش زبان", "آرایه‌های ادبی", "شعر و نثر", "داستان و روایت", "نگارش و املا", "جمع‌بندی"], "files": [{"name": "جزوه فارسی هشتم - آرایه‌ها", "path": "jozve/hashtom/farsi/jozve_8_Farsi_Araye(nomrebartar).pdf"}, {"name": "جزوه فارسی هشتم - کامل", "path": "jozve/hashtom/farsi/jozve_8_Farsi_kamel(nomrebartar).pdf"}, {"name": "جزوه فارسی هشتم - نکات", "path": "jozve/hashtom/farsi/jozve_8_Farsi_nokat(nomrebartar).pdf"}, {"name": "جزوه فارسی هشتم - نکات (۲)", "path": "jozve/hashtom/farsi/jozve_8_Farsi_nokat2(nomrebartar).pdf"}, {"name": "معنی و لغات فارسی هشتم", "path": "jozve/hashtom/farsi/Maen_8_Farsi_Loghat(nomrebartar).pdf"}]}, {"id": "arabi", "name": "عربی", "icon": "📝", "color": "#8fd3ff", "book": "عربی هشتم", "lessons": ["مرور قواعد پایه", "فعل و ضمیر", "جمله اسمیه و فعلیه", "اعداد و ساعت", "تمرین و ترجمه"], "files": [{"name": "جزوه قواعد عربی هشتم (۱)", "path": "jozve/hashtom/arabi/Jozve_8_ghavaed_Arabi_(nomrebartar.com).pdf"}, {"name": "جزوه قواعد عربی هشتم (۲)", "path": "jozve/hashtom/arabi/Jozve_8_ghavaed_Arabi_(nomrebartar.com)2.pdf"}, {"name": "جزوه قواعد عربی هشتم (۳)", "path": "jozve/hashtom/arabi/Jozve_8_ghavaed_Arabi_(nomrebartar.com)3.pdf"}]}, {"id": "dini", "name": "پیام‌های آسمان", "icon": "🤲", "color": "#a2e3a1", "book": "پیام‌های آسمان هشتم", "lessons": ["آفرینش و توحید", "معاد و مسئولیت", "اخلاق اسلامی", "اهل بیت و الگو", "فرهنگ و سبک زندگی"], "files": [{"name": "جزوه پیام‌های آسمان هشتم (PDF)", "path": "jozve/hashtom/dini/Jozve_8_Payam(nomrebartar.com).pdf"}]}, {"id": "ejtemaei", "name": "مطالعات اجتماعی", "icon": "🌍", "color": "#ffbf8f", "book": "مطالعات اجتماعی هشتم", "lessons": ["تعاون و نقش‌ها", "فرهنگ و هویت", "حکومت و قوانین", "جغرافیا و محیط", "اقتصاد و زندگی"], "files": [{"name": "سؤال و متن مطالعات هشتم - درس ۱ تا ۱۲", "path": "jozve/hashtom/motaleat/soalMatn_8_motaleat(nomrebartar).pdf"}, {"name": "سؤال و متن مطالعات هشتم - درس ۱۳ تا ۲۴", "path": "jozve/hashtom/motaleat/soalMatn_8_motaleat(nomrebartar)13ta24.pdf"}, {"name": "سؤال و متن مطالعات هشتم (۲)", "path": "jozve/hashtom/motaleat/soalMatn_8_motaleat(nomrebartar)2.pdf"}]}, {"id": "zaban", "name": "زبان انگلیسی", "icon": "🔤", "color": "#c7a6ff", "book": "English - Prospect 3", "lessons": ["My Nationality", "My Week", "My Abilities", "My Health", "My City", "My Village"], "files": []}, {"id": "qaran", "name": "قرآن", "icon": "📖", "color": "#7ee0c4", "book": "قرآن هشتم", "lessons": ["روخوانی و روان‌خوانی", "ترجمه آیات", "پیام‌های قرآنی", "تمرین و مرور"], "files": []}];
 
 const SUPPORT_URL = "https://eitaa.com/Unkwon";
 const SUPPORT_ID = "@Unkwon";
@@ -549,6 +558,10 @@ function renderLibrary(){
   $('librarySubjects').innerHTML = list.length ? list.map(subjectCardHTML).join('') : '<div class="empty">چیزی پیدا نشد.</div>';
   renderSubjectDetail(state.lastSubject || SUBJECTS[0].id);
 }
+function prettyFileName(f){
+  const p=(f&&f.path)||''; const base=p.split(/\\|\//).pop()|| (f&&f.name)||'جزوه';
+  return decodeURIComponent(base).replace(/[_]+/g,' ').replace(/\.(pdf|zip)$/i,'').trim();
+}
 function renderSubjectDetail(id){
   const s = subjectById(id); state.lastSubject=s.id; saveState();
   $('subjectTitle').textContent = s.icon + ' ' + s.name;
@@ -560,8 +573,11 @@ function renderSubjectDetail(id){
   }).join('') || '<div class="empty">فهرستی ثبت نشده.</div>';
   const files = s.files||[];
   $('fileList').innerHTML = files.length ? files.map((f,idx)=>`
-    <div class="item"><div class="right"><div class="num" style="background:${s.color}22;color:${s.color}">PDF</div><div><b>${esc(f.name)}</b><span>${esc(shortPath(f.path))}</span></div></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="openFile('${s.id}',${idx})">نمایش</button></div></div>`).join('') : '<div class="empty">فایلی برای این درس ثبت نشده.</div>';
+    <div class="item"><div class="right"><div class="num" style="background:${s.color}22;color:${s.color}">PDF</div><div><b>${esc(prettyFileName(f))}</b><span>${esc(shortPath(f.path))}</span></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn primary" onclick="openFile('${s.id}',${idx})">نمایش</button>
+      <button class="btn" onclick="openFileNewTab('${s.id}',${idx})">باز کردن فایل</button>
+    </div></div>`).join('') : '<div class="empty">فایلی برای این درس ثبت نشده.</div>';
   const hint = $('fileHint');
   hint.style.display='block';
   hint.innerHTML = 'نمایش جزوه فقط در حالت مشاهده است. روی گوشی/سیستمی که فایل PDF کنار برنامه نیست، جزوه بالا نمی‌آید (برای این حالت باید فایل‌ها را هم همراه برنامه قرار بدهی).';
@@ -579,6 +595,27 @@ function openLessonNote(subjectId, lessonIndex){
   $('lessonNote').focus();
 }
 function shortPath(p){ try{ const parts=p.split(/\\|\//); return parts.slice(-3).join('/'); }catch(e){ return p; } }
+
+function resolveJozveUrl(raw){
+  const p = (raw||'').trim();
+  if(/^https?:\/\//i.test(p)) return p;
+  if(/^[a-zA-Z]:\\/.test(p) || p.startsWith('\\\\')) return 'file:///' + p.replace(/\\/g,'/');
+  const rel = p.replace(/^\.\//,'');
+  try { return new URL(rel, window.location.href).href; } catch(e) { return rel; }
+}
+function openCurrentInNewTab(){
+  const lf = state.lastFile; if(!lf) return;
+  openFileNewTab(lf.subjectId, lf.index);
+}
+function openFileNewTab(subjectId, index){
+  const s=subjectById(subjectId); const f=(s.files||[])[index]; if(!f) return;
+  let url = resolveJozveUrl(f.path);
+  try {
+    if(url.startsWith('file:///')) url = 'file:///' + encodeURI(url.slice(8)).replace(/#/g,'%23');
+    else url = encodeURI(url).replace(/%3A/g,':').replace(/%2F/g,'/').replace(/#/g,'%23');
+  } catch(e) {}
+  window.open(url, '_blank', 'noopener');
+}catch(e){ return p; } }
 function saveNote(){
   const id = state.lastSubject; const idx = state.currentLessonIndex;
   if(idx===null || idx===undefined){ toast('اول یک درس را برای یادداشت انتخاب کن.'); return; }
@@ -601,44 +638,61 @@ function openFile(subjectId, index){
   const raw = (f.path||'').trim();
   const isHttp = /^https?:\/\//i.test(raw);
   const isAbsWin = /^[a-zA-Z]:\\/.test(raw) || raw.startsWith('\\\\');
-  // Build candidate URLs: relative (for web/GitHub Pages) + absolute fallback (for local desktop)
   const candidates = [];
   if(isHttp){
     candidates.push(raw);
   } else if(isAbsWin){
     candidates.push('file:///' + raw.replace(/\\/g,'/'));
   } else {
-    // relative path (e.g. jozve/hashtom/...)
-    const rel = raw.replace(/^\.\//,'');
-    candidates.push(rel); // works on GitHub Pages / web server
-    // local absolute fallback for this PC
+    const rel = raw.replace(/^\.\/?/, '');
+    // primary: absolute URL based on current page (works on GitHub Pages + local server)
+    try { candidates.push(new URL(rel, window.location.href).href); } catch(e){}
+    // secondary: plain relative
+    candidates.push(rel);
+    // local desktop fallback
     const localBase = 'C:/Users/Guess/Desktop/nigga/Dars ha/hashtom/';
     if(rel.toLowerCase().startsWith('jozve/hashtom/')){
       const rest = rel.slice('jozve/hashtom/'.length);
       candidates.push('file:///' + localBase + rest);
     }
-    // also try relative to current document explicitly
-    try { candidates.push(new URL(rel, window.location.href).href); } catch(e){}
   }
+  // de-dup
+  const uniq = [...new Set(candidates.filter(Boolean))].map(u => {
+    try {
+      if(u.startsWith('file:///')) return 'file:///' + encodeURI(u.slice(8)).replace(/#/g,'%23');
+      if(/^https?:\/\//i.test(u)) return encodeURI(u).replace(/%3A/g,':').replace(/%2F/g,'/').replace(/#/g,'%23');
+      return encodeURI(u).replace(/%2F/g,'/').replace(/#/g,'%23');
+    } catch(e) { return u; }
+  });
   const frame = $('pdfFrame');
+  const obj = $('pdfObject');
   frame.removeAttribute('srcdoc');
   let i = 0;
   const tryNext = () => {
-    if(i >= candidates.length){
+    if(i >= uniq.length){
+      if(obj) obj.removeAttribute('data');
       frame.removeAttribute('src');
-      frame.srcdoc = '<div style="font-family:Tahoma;padding:24px;direction:rtl;line-height:2;color:#333">این جزوه روی این دستگاه پیدا نشد.<br>روی وب: فایل باید کنار سایت در پوشه <b>jozve/hashtom</b> باشد.<br>روی سیستم شخصی: فایل باید در مسیر اصلی جزوه‌ها روی همین کامپیوتر موجود باشد.</div>';
+      const link = uniq[0] || '#';
+      frame.srcdoc = '<div style="font-family:Tahoma;padding:24px;direction:rtl;line-height:2;color:#333">نمایش داخل این قاب ممکن نیست.<br>از دکمه «باز کردن جزوه» پایین استفاده کن.<br><br><a href="'+link+'" target="_blank" rel="noopener" style="display:inline-block;padding:10px 14px;background:#1b6b5a;color:#fff;border-radius:10px;text-decoration:none">باز کردن جزوه</a></div>';
       return;
     }
-    const u = candidates[i++];
+    const u = uniq[i++];
+    if(obj) obj.data = u;
     frame.onload = () => { frame.onload = null; frame.onerror = null; };
     frame.onerror = () => { tryNext(); };
     frame.src = u;
   };
   const notice = $('viewerNotice');
   if(notice){
-    notice.textContent = isHttp || !isAbsWin
-      ? 'در حال تلاش برای نمایش جزوه... اگر فایل موجود نباشد، پیام راهنما نمایش داده می‌شود.'
+    notice.textContent = (isHttp || !isAbsWin)
+      ? 'در حال نمایش جزوه... اگر داخل قاب باز نشد (مخصوصاً بعضی گوشی‌ها)، روی «باز کردن جزوه» بزن.'
       : 'اگر جزوه بالا نمایش داده نشد، یعنی فایل روی این دستگاه/این مسیر در دسترس نیست.';
+  }
+  const btn = $('viewerOpenTabBtn');
+  if(btn){
+    btn.style.display='inline-flex';
+    btn.textContent='باز کردن جزوه (پیشنهادی برای گوشی)';
+    btn.href = uniq[0] || '#';
   }
   go('viewer');
   tryNext();
