@@ -13,6 +13,8 @@
     [data-theme="light"]{--bg:#f4f8f7;--bg2:#edf5f3;--surface:#ffffff;--surface2:#f7fbfa;--text:#173235;--muted:#5f7b77;--line:rgba(23,50,53,.10);--line2:rgba(29,150,120,.25);--shadow:0 10px 28px rgba(23,50,53,.08)}
     *{box-sizing:border-box} html{scroll-behavior:smooth}
     body{margin:0;font-family:var(--font);color:var(--text);background:radial-gradient(900px 500px at 90% -10%, rgba(126,224,196,.12), transparent 60%),radial-gradient(700px 420px at 10% 20%, rgba(242,196,109,.10), transparent 60%),linear-gradient(180deg,var(--bg),#0c171b 55%, #0a1418);min-height:100vh;overflow-x:hidden}
+    img,video,iframe{max-width:100%}
+    .main,.card,.page,.section-head,.hero > div{min-width:0}
     [data-theme="light"] body{background:linear-gradient(180deg,#f7fbfa,#edf5f3)}
     a{color:inherit} button,input,select,textarea{font:inherit;color:inherit}
     .app{max-width:1380px;margin:0 auto;padding:16px 16px 92px}
@@ -64,7 +66,7 @@
     .subject h4{margin:14px 0 6px;font-size:19px}.subject p{margin:0;color:var(--muted);font-size:13px;line-height:1.9;min-height:44px}.meta{display:flex;justify-content:space-between;gap:8px;margin-top:14px;color:var(--muted);font-size:12px}
     .list{display:flex;flex-direction:column;gap:10px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:var(--surface2);border:1px solid var(--line)} .item .right{display:flex;align-items:center;gap:12px;min-width:0}.num{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(126,224,196,.10);color:var(--accent);font-weight:800;font-size:13px;flex:0 0 auto}
     .item b{display:block;font-size:14px}.item span{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.7}
-    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.input,select,textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);outline:none}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}.input,select,textarea{width:100%;max-width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);outline:none}
     .input:focus,select:focus,textarea:focus{border-color:var(--line2)} textarea{min-height:110px;resize:vertical;line-height:1.9}
     .field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:12px;color:var(--muted)}
     .quiz-setup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.quiz-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.quiz-card{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;transition:.18s ease}.quiz-card:hover{border-color:var(--line2);transform:translateY(-2px)} .quiz-card b{display:block;margin-top:8px}.quiz-card span{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.7}
@@ -94,7 +96,35 @@
     .print-note{color:var(--muted);font-size:12px;line-height:1.9;margin-top:10px}
     @media (max-width:1100px){.hero,.grid2,.split{grid-template-columns:1fr}.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-cards,.quiz-setup{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (max-width:860px){.layout{grid-template-columns:1fr}.sidebar{position:static}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.scene-wrap{min-height:290px}}
-    @media (max-width:640px){.app{padding:10px 10px 96px}.brand p{display:none}.subjects,.quiz-cards,.quiz-setup,.quick-grid{grid-template-columns:1fr}.hero{padding:16px}.hero h2{font-size:32px}.top-actions .desktop-only{display:none}.mobile-dock{position:fixed;bottom:10px;left:10px;right:10px;display:flex;gap:6px;padding:8px;border-radius:20px;background:rgba(16,28,32,.94);border:1px solid var(--line);z-index:50;box-shadow:var(--shadow)}[data-theme="light"] .mobile-dock{background:rgba(255,255,255,.96)}.mobile-dock button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px 4px;border-radius:14px;font-size:11px;font-family:var(--font)}.mobile-dock button span{display:block;font-size:18px;margin-bottom:4px}.mobile-dock button.active{background:rgba(126,224,196,.10);color:var(--text)}}
+    @media (max-width:640px){
+  .app{padding:10px 10px 104px}
+  .brand p{display:none}
+  .subjects,.quiz-cards,.quiz-setup,.quick-grid,.grid2,.split{grid-template-columns:1fr}
+  .hero{padding:16px}
+  .hero h2{font-size:30px}
+  .top-actions .desktop-only{display:none}
+  .topbar{padding:10px 12px}
+  .top-actions{gap:6px}
+  .icon-btn{width:40px;height:40px}
+  .card.pad{padding:16px}
+  .section-head{flex-direction:column;align-items:stretch}
+  .toolbar{width:100%}
+  .item{flex-direction:column;align-items:stretch}
+  .item .right{width:100%}
+  .item .btn,.item .pill{align-self:flex-start}
+  .viewer{height:60vh;min-height:55vh;display:block}
+  .sheet-meta{grid-template-columns:1fr}
+  .sheet-opts{grid-template-columns:1fr}
+  .a4-sheet{width:100%;min-height:auto;padding:14px}
+  .mobile-dock{position:fixed;bottom:max(10px, env(safe-area-inset-bottom));left:10px;right:10px;display:flex;gap:6px;padding:8px;border-radius:20px;background:rgba(16,28,32,.94);border:1px solid var(--line);z-index:50;box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch}
+  [data-theme="light"] .mobile-dock{background:rgba(255,255,255,.96)}
+  .mobile-dock button{flex:1;min-width:56px;border:0;background:transparent;color:var(--muted);padding:10px 4px;border-radius:14px;font-size:11px;font-family:var(--font)}
+  .mobile-dock button span{display:block;font-size:18px;margin-bottom:4px}
+  .mobile-dock button.active{background:rgba(126,224,196,.10);color:var(--text)}
+}
+.mobile-show{display:none}
+@media (max-width:860px){.mobile-show{display:inline-flex}}
+
     @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
     body.low-effects .orbit, body.low-effects .cube{animation:none !important} body.low-effects .cube{transform:rotateX(-18deg) rotateY(-28deg)} body.low-effects *{transition:none !important}
     /* click/interaction animations */
@@ -204,7 +234,7 @@
                 <h3>کتابخانه درس‌ها</h3>
                 <p>درس را انتخاب کن. اسم فصل‌ها/درس‌های هر کتاب نمایش داده می‌شود و می‌توانی برای هر درس یادداشت بزاری.</p>
               </div>
-              <div class="toolbar" style="min-width:min(380px,100%)"><input class="input" id="searchInput" placeholder="جست‌وجوی درس..." oninput="renderLibrary()" /></div>
+              <div class="toolbar" style="min-width:0;max-width:100%;width:min(380px,100%)"><input class="input" id="searchInput" placeholder="جست‌وجوی درس..." oninput="renderLibrary()" /></div>
             </div>
             <div class="subjects" id="librarySubjects"></div>
           </div>
@@ -220,6 +250,7 @@
                 <h4 style="margin:0 0 10px">جزوه‌ها و فایل‌ها</h4>
                 <div id="fileList" class="list"></div>
                 <div class="notice" id="fileHint" style="margin-top:12px;display:none"></div>
+                <div class="notice" style="margin-top:10px">برای دیدن درست در موبایل: صفحه را عمودی نگه دار. اگر جزوه‌ها باز نمی‌شوند، یعنی فایل‌های PDF روی همان دستگاه نیست (جزوه‌ها از مسیر محلی سیستم خوانده می‌شوند).</div>
               </div>
             </div>
             <div id="lessonNotePanel" style="margin-top:16px;display:none" class="card pad">
@@ -378,8 +409,8 @@
               </div>
             </div>
             <div class="notice" style="margin-bottom:12px">نمایش PDF فقط حالت «مشاهده» است و دکمه دانلود/بازکردن خارجی غیرفعال شده. اگر فایل روی همین سیستم موجود نباشد، نمایش داده نمی‌شود.</div>
-            <iframe id="pdfFrame" class="viewer" title="نمایش جزوه" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-            <div class="muted" style="margin-top:8px;font-size:12px">حالت فقط مشاهده فعال است (دانلود داخل برنامه غیرفعال شده).</div>
+            <iframe id="pdfFrame" class="viewer" title="نمایش جزوه"></iframe>
+            <div id="viewerNotice" class="muted" style="margin-top:8px;font-size:12px">حالت نمایش فعال است. دکمه دانلود/بازکردن خارجی داخل برنامه قرار داده نشده.</div>
           </div>
         </section>
 
@@ -408,7 +439,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
 
-const SUBJECTS = [{"id":"riyazi","name":"ریاضی","icon":"📐","color":"#4f8cff","book":"ریاضی هشتم","lessons":["عددهای صحیح و گویا","عددهای اول","چندضلعی‌ها","جبر و معادله","بردار و مختصات","مثلث","توان و جذر","آمار و احتمال","دایره"],"files":[{"name":"جزوه ریاضی هشتم (نمره برتر)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\riyazi\\Jozve_8_Riazi(nomrebartar).pdf"},{"name":"جزوه ریاضی هشتم - جدید (نمره برتر)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\riyazi\\jozve_8_Riazi_new(nomrebartar).pdf"}]},{"id":"olom","name":"علوم تجربی","icon":"🔬","color":"#34c98a","book":"علوم تجربی هشتم","lessons":["مخلوط و جداسازی مواد","تغییرهای شیمیایی در خدمت زندگی","از درون اتم چه خبر","تنظیم عصبی","حس و حرکت","تنظیم هورمونی","الفبای زیست‌فناوری","تولید مثل در جانداران","الکتریسیته","مغناطیس","کانی‌ها","سنگ‌ها","هوازدگی","نور و ویژگی‌های آن","شکست نور","بازتاب نور"],"files":[{"name":"جزوه علوم هشتم (نمره برتر)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\olom\\Jozve_8_olum(nomrebartar).pdf"},{"name":"جزوه علوم هشتم - کامل (نمره برتر)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\olom\\jozve_8_olum_(nomrebartar.com)3.pdf"}]},{"id":"farsi","name":"فارسی","icon":"📚","color":"#f2a93b","book":"فارسی هشتم","lessons":["پیش از این‌ها","شعر صورتگر ماهر","ارایه‌های ادبی","سفر شکفتن","روان خوانی و حکایت","داستان و پیام","مهارت‌های نوشتاری","املاء و واژه"],"files":[{"name":"جزوه فارسی هشتم - آرایه‌ها (نمره برتر)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\farsi\\jozve_8_Farsi_Araye(nomrebartar).pdf"},{"name":"جزوه فارسی هشتم - کل کتاب (جزوه فا)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\farsi\\jozve_8_farsi_koll_ketab(nomrebartar).pdf"},{"name":"جزوه فارسی هشتم - نیمه اول (نمره یار)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\farsi\\Jozve-Farsi8-NimeAval-Nomreyar.pdf"},{"name":"جزوه فارسی هشتم - نیمه دوم (نمره یار)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\farsi\\Jozve-Farsi8-NimeDovom-Nomreyar.pdf"}]},{"id":"arabi","name":"عربی","icon":"🕌","color":"#c084fc","book":"عربی هشتم","lessons":["مراجعه قواعد دوره اول","اهمیت لغت عربی","مهارت ترجمه","فعل ماضی","فعل مضارع","فعل امر و نهی","ضمیرها","اعداد و ساعت"],"files":[{"name":"جزوه عربی هشتم (نمره برتر)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\arabi\\jozve_arabi_8(nomrebartar).pdf"},{"name":"جزوه عربی هشتم - نیمه اول (همگام درس)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\arabi\\arabi8-n1-hamgamdars.pdf"},{"name":"جزوه عربی هشتم - نیمه دوم (همگام درس)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\arabi\\arabi8-n2-hamgamdars.pdf"}]},{"id":"dini","name":"پیام‌های آسمان","icon":"🤲","color":"#22c3a6","book":"پیام‌های آسمان هشتم","lessons":["آفرینش شگفت‌انگیز","پیامبران خدا","شهود","پیامبر رحمت","روزی که فرا می‌رسد","نظم و عدالت","مهربانی از خداست","احکام و عبادت"],"files":[{"name":"جزوه پیام‌های آسمان هشتم (نمره برتر)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\dini\\jozve_8_dini(nomrebartar).pdf"}]},{"id":"ejtemaei","name":"مطالعات اجتماعی","icon":"🌍","color":"#f9737b","book":"مطالعات اجتماعی هشتم","lessons":["تعاون","حقوق و مسئولیت‌های ما","دولت و مردم","جغرافیا و نقشه","محیط زیست","تاریخ و فرهنگ ایران","تمدن اسلامی","اقتصاد و زندگی"],"files":[{"name":"جزوه مطالعات اجتماعی هشتم (نمره برتر)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\ejtemaee\\jozve_8_ejtemaei(nomrebartar).pdf"},{"name":"سوالات مطالعات هشتم (لینوم)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\ejtemaee\\soalat-motaleat8-linoom.zip"}]},{"id":"zaban","name":"زبان انگلیسی","icon":"🔤","color":"#60a5fa","book":"English 8","lessons":["My Nationality","My Week","My Abilities","My Health","My City","My Village","My Hobbies"],"files":[{"name":"زبان هشتم - درس 1 تا 3","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\zaban\\ENgLish-8-1-2-3_irantooshe.ir_.pdf"},{"name":"زبان هشتم - درس 4 تا 6","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\zaban\\ENgLish-8-4-5-6_irantooshe.ir_.pdf"},{"name":"سوالات درس 3 (لینوم)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\zaban\\soalat-dars3-8om-linoom.pdf"}]},{"id":"qaran","name":"قرآن","icon":"📖","color":"#a3e635","book":"قرآن هشتم","lessons":["روخوانی و روان‌خوانی","ترجمه آیات","پیام‌های قرآنی","جلسات قرآنی"],"files":[{"name":"پاسخ سوالات قرآن هشتم (نمره یار)","path":"C:\\Users\\Guess\\Desktop\\nigga\\Dars ha\\hashtom\\qaran\\پاسخ-سوالات-قرآن-هشتمm-نمره-یار.pdf"}]}];
+const SUBJECTS = [{"id":"riyazi","name":"ریاضی","icon":"📐","color":"#4f8cff","book":"ریاضی هشتم","lessons":["عددهای صحیح و گویا","عددهای اول","چندضلعی‌ها","جبر و معادله","بردار و مختصات","مثلث","توان و جذر","آمار و احتمال","دایره"],"files":[{"name":"جزوه ریاضی هشتم (نمره برتر)","path":"jozve/hashtom//riyazi//Jozve_8_Riazi(nomrebartar).pdf"},{"name":"جزوه ریاضی هشتم - جدید (نمره برتر)","path":"jozve/hashtom//riyazi//jozve_8_Riazi_new(nomrebartar).pdf"}]},{"id":"olom","name":"علوم تجربی","icon":"🔬","color":"#34c98a","book":"علوم تجربی هشتم","lessons":["مخلوط و جداسازی مواد","تغییرهای شیمیایی در خدمت زندگی","از درون اتم چه خبر","تنظیم عصبی","حس و حرکت","تنظیم هورمونی","الفبای زیست‌فناوری","تولید مثل در جانداران","الکتریسیته","مغناطیس","کانی‌ها","سنگ‌ها","هوازدگی","نور و ویژگی‌های آن","شکست نور","بازتاب نور"],"files":[{"name":"جزوه علوم هشتم (نمره برتر)","path":"jozve/hashtom//olom//Jozve_8_olum(nomrebartar).pdf"},{"name":"جزوه علوم هشتم - کامل (نمره برتر)","path":"jozve/hashtom//olom//jozve_8_olum_(nomrebartar.com)3.pdf"}]},{"id":"farsi","name":"فارسی","icon":"📚","color":"#f2a93b","book":"فارسی هشتم","lessons":["پیش از این‌ها","شعر صورتگر ماهر","ارایه‌های ادبی","سفر شکفتن","روان خوانی و حکایت","داستان و پیام","مهارت‌های نوشتاری","املاء و واژه"],"files":[{"name":"جزوه فارسی هشتم - آرایه‌ها (نمره برتر)","path":"jozve/hashtom//farsi//jozve_8_Farsi_Araye(nomrebartar).pdf"},{"name":"جزوه فارسی هشتم - کل کتاب (جزوه فا)","path":"jozve/hashtom//farsi//jozve_8_farsi_koll_ketab(nomrebartar).pdf"},{"name":"جزوه فارسی هشتم - نیمه اول (نمره یار)","path":"jozve/hashtom//farsi//Jozve-Farsi8-NimeAval-Nomreyar.pdf"},{"name":"جزوه فارسی هشتم - نیمه دوم (نمره یار)","path":"jozve/hashtom//farsi//Jozve-Farsi8-NimeDovom-Nomreyar.pdf"}]},{"id":"arabi","name":"عربی","icon":"🕌","color":"#c084fc","book":"عربی هشتم","lessons":["مراجعه قواعد دوره اول","اهمیت لغت عربی","مهارت ترجمه","فعل ماضی","فعل مضارع","فعل امر و نهی","ضمیرها","اعداد و ساعت"],"files":[{"name":"جزوه عربی هشتم (نمره برتر)","path":"jozve/hashtom//arabi//jozve_arabi_8(nomrebartar).pdf"},{"name":"جزوه عربی هشتم - نیمه اول (همگام درس)","path":"jozve/hashtom//arabi//arabi8-n1-hamgamdars.pdf"},{"name":"جزوه عربی هشتم - نیمه دوم (همگام درس)","path":"jozve/hashtom//arabi//arabi8-n2-hamgamdars.pdf"}]},{"id":"dini","name":"پیام‌های آسمان","icon":"🤲","color":"#22c3a6","book":"پیام‌های آسمان هشتم","lessons":["آفرینش شگفت‌انگیز","پیامبران خدا","شهود","پیامبر رحمت","روزی که فرا می‌رسد","نظم و عدالت","مهربانی از خداست","احکام و عبادت"],"files":[{"name":"جزوه پیام‌های آسمان هشتم (نمره برتر)","path":"jozve/hashtom//dini//jozve_8_dini(nomrebartar).pdf"}]},{"id":"ejtemaei","name":"مطالعات اجتماعی","icon":"🌍","color":"#f9737b","book":"مطالعات اجتماعی هشتم","lessons":["تعاون","حقوق و مسئولیت‌های ما","دولت و مردم","جغرافیا و نقشه","محیط زیست","تاریخ و فرهنگ ایران","تمدن اسلامی","اقتصاد و زندگی"],"files":[{"name":"جزوه مطالعات اجتماعی هشتم (نمره برتر)","path":"jozve/hashtom//ejtemaee//jozve_8_ejtemaei(nomrebartar).pdf"},{"name":"سوالات مطالعات هشتم (لینوم)","path":"jozve/hashtom//ejtemaee//soalat-motaleat8-linoom.zip"}]},{"id":"zaban","name":"زبان انگلیسی","icon":"🔤","color":"#60a5fa","book":"English 8","lessons":["My Nationality","My Week","My Abilities","My Health","My City","My Village","My Hobbies"],"files":[{"name":"زبان هشتم - درس 1 تا 3","path":"jozve/hashtom//zaban//ENgLish-8-1-2-3_irantooshe.ir_.pdf"},{"name":"زبان هشتم - درس 4 تا 6","path":"jozve/hashtom//zaban//ENgLish-8-4-5-6_irantooshe.ir_.pdf"},{"name":"سوالات درس 3 (لینوم)","path":"jozve/hashtom//zaban//soalat-dars3-8om-linoom.pdf"}]},{"id":"qaran","name":"قرآن","icon":"📖","color":"#a3e635","book":"قرآن هشتم","lessons":["روخوانی و روان‌خوانی","ترجمه آیات","پیام‌های قرآنی","جلسات قرآنی"],"files":[{"name":"پاسخ سوالات قرآن هشتم (نمره یار)","path":"jozve/hashtom//qaran//پاسخ-سوالات-قرآن-هشتمm-نمره-یار.pdf"}]}];
 
 const SUPPORT_URL = "https://eitaa.com/Unkwon";
 const SUPPORT_ID = "@Unkwon";
@@ -533,7 +564,7 @@ function renderSubjectDetail(id){
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="openFile('${s.id}',${idx})">نمایش</button></div></div>`).join('') : '<div class="empty">فایلی برای این درس ثبت نشده.</div>';
   const hint = $('fileHint');
   hint.style.display='block';
-  hint.innerHTML = 'نمایش جزوه فقط در حالت مشاهده است (دانلود/باز کردن خارجی غیرفعال). اگر فایل روی سیستم نباشد، پیام خطا می‌دهد.';
+  hint.innerHTML = 'نمایش جزوه فقط در حالت مشاهده است. روی گوشی/سیستمی که فایل PDF کنار برنامه نیست، جزوه بالا نمی‌آید (برای این حالت باید فایل‌ها را هم همراه برنامه قرار بدهی).';
   const panel=$('lessonNotePanel'); if(panel) panel.style.display='none';
   state.currentLessonIndex = null;
 }
@@ -567,10 +598,50 @@ function openFile(subjectId, index){
   state.lastSubject=subjectId; state.lastFile={subjectId,index,path:f.path,name:f.name}; saveState(); bumpStreak();
   state.stats.opened=(state.stats.opened||0)+1; saveState(); updateStatsUI();
   $('viewerInfo').textContent = `در حال نمایش: ${f.name} (${s.name})`;
-  const url = f.path.startsWith('http') ? f.path : ('file:///' + f.path.replace(/\\/g,'/'));
-  $('pdfFrame').src = url;
-  $('pdfFrame').setAttribute('referrerpolicy','no-referrer');
+  const raw = (f.path||'').trim();
+  const isHttp = /^https?:\/\//i.test(raw);
+  const isAbsWin = /^[a-zA-Z]:\\/.test(raw) || raw.startsWith('\\\\');
+  // Build candidate URLs: relative (for web/GitHub Pages) + absolute fallback (for local desktop)
+  const candidates = [];
+  if(isHttp){
+    candidates.push(raw);
+  } else if(isAbsWin){
+    candidates.push('file:///' + raw.replace(/\\/g,'/'));
+  } else {
+    // relative path (e.g. jozve/hashtom/...)
+    const rel = raw.replace(/^\.\//,'');
+    candidates.push(rel); // works on GitHub Pages / web server
+    // local absolute fallback for this PC
+    const localBase = 'C:/Users/Guess/Desktop/nigga/Dars ha/hashtom/';
+    if(rel.toLowerCase().startsWith('jozve/hashtom/')){
+      const rest = rel.slice('jozve/hashtom/'.length);
+      candidates.push('file:///' + localBase + rest);
+    }
+    // also try relative to current document explicitly
+    try { candidates.push(new URL(rel, window.location.href).href); } catch(e){}
+  }
+  const frame = $('pdfFrame');
+  frame.removeAttribute('srcdoc');
+  let i = 0;
+  const tryNext = () => {
+    if(i >= candidates.length){
+      frame.removeAttribute('src');
+      frame.srcdoc = '<div style="font-family:Tahoma;padding:24px;direction:rtl;line-height:2;color:#333">این جزوه روی این دستگاه پیدا نشد.<br>روی وب: فایل باید کنار سایت در پوشه <b>jozve/hashtom</b> باشد.<br>روی سیستم شخصی: فایل باید در مسیر اصلی جزوه‌ها روی همین کامپیوتر موجود باشد.</div>';
+      return;
+    }
+    const u = candidates[i++];
+    frame.onload = () => { frame.onload = null; frame.onerror = null; };
+    frame.onerror = () => { tryNext(); };
+    frame.src = u;
+  };
+  const notice = $('viewerNotice');
+  if(notice){
+    notice.textContent = isHttp || !isAbsWin
+      ? 'در حال تلاش برای نمایش جزوه... اگر فایل موجود نباشد، پیام راهنما نمایش داده می‌شود.'
+      : 'اگر جزوه بالا نمایش داده نشد، یعنی فایل روی این دستگاه/این مسیر در دسترس نیست.';
+  }
   go('viewer');
+  tryNext();
   toast('در حال باز کردن جزوه...');
 }
 function openCurrentExternal(){
