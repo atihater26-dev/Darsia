@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+*.zip
+*.nsis.7z
+.DS_Store
+Thumbs.db
